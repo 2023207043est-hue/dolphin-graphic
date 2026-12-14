@@ -1,0 +1,71 @@
+/* Identidad de Dolphin: magenta, amarillo, blanco y negro (estilo nocturno) */
+:root { --k:#000; --s:#000; --w:#fff; --m:#EC008C; --y:#FFD100; --c:#FFD100; --r:#EC008C; --bd:#333; --mu:#ccc; --bs-body-bg:#000; --bs-body-color:#fff; }
+html { overflow-x: clip; }
+body { background:#000; color:#fff; font-family:Montserrat, system-ui, sans-serif; }
+h1, h2, .titulo { font-weight:800; font-style:italic; }
+h2.titulo::after, h1::after { content:""; display:block; width:130px; height:8px; margin-top:8px; transform:skewX(-35deg);
+  background:linear-gradient(90deg, var(--m) 68%, transparent 68% 74%, var(--y) 74%); }
+.portada h1::after { display:none; }
+a { color:var(--y); }
+
+/* Ajustes para que Bootstrap conviva con las clases del prototipo */
+.row:not(.bs) { margin:0; --bs-gutter-x:0; }
+.row:not(.bs) > * { width:auto; max-width:100%; margin-top:0; flex-shrink:1; }
+.row.bs { gap:0; align-items:stretch; }
+.row.bs.align-items-center { align-items:center; }
+.card { display:block; color:#fff; background:#000; border:1px solid #444; }
+.btn { border-radius:4px; }
+.btn.p, .btn.p:hover, .btn.p:active, .btn.p:focus { background:var(--m); border-color:var(--m); color:#fff; }
+.btn.o, .btn.o:hover, .btn.o:active, .btn.o:focus { background:#000; border:1px solid #777; color:#fff; }
+.btn.o:hover { border-color:var(--y); }
+.btn.dg, .btn.dg:hover { background:#000; border-color:var(--m); color:var(--m); }
+.btn.w, .btn.w:hover { background:#fff; border-color:#fff; color:#000; }
+.btn.am, .btn.am:hover { background:var(--y); border-color:var(--y); color:#000; }
+.form-control, .form-control:focus { background-color:#000; color:#fff; }
+
+/* Cabecera */
+.bar { background:#000; border-bottom:2px solid var(--m); }
+.logo img { border-radius:0; }
+nav button { color:#fff; }
+.ico { width:1.35em; height:1.35em; vertical-align:-.3em; background:#fff; border-radius:5px; padding:1px; }
+.ph .ico { width:64px; height:64px; padding:6px; }
+
+/* Portada */
+.portada { position:relative; min-height:620px; margin:-38px calc(50% - 50vw) 0; display:flex; align-items:center;
+  background:linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.7) 45%, rgba(0,0,0,.1)), url(/img/portada.jpg) center / cover; border-bottom:10px solid var(--m); }
+.portada .container { max-width:1280px; }
+.portada h1 { max-width:700px; font-weight:800; }
+nav { justify-content:safe center; min-width:0; }
+.foto > img.fondo[src$='.svg'] { object-fit:contain; bottom:30%; height:70%; }
+.sobre { color:var(--y); font-weight:800; letter-spacing:.25em; font-size:14px; }
+
+/* Tarjetas con foto */
+.foto { position:relative; height:100%; min-height:420px; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; padding:24px; border:1px solid #333; background:#000; }
+.foto > img.fondo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.foto::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 40%, rgba(0,0,0,.95)); }
+.foto > div { position:relative; z-index:1; }
+.foto .ico { width:56px; height:56px; padding:6px; margin-bottom:8px; }
+.miniatura { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:8px; margin-bottom:12px; }
+.grande { width:100%; max-height:520px; object-fit:cover; border-radius:12px; }
+.precio { color:var(--y); font-weight:700; }
+.llamada { background:var(--m); border-radius:12px; padding:28px 32px; }
+.llamada h2 { margin:0; }
+.llamada h2::after { display:none; }
+
+#wa { position:fixed; right:18px; bottom:18px; z-index:60; display:flex; gap:8px; align-items:center; background:var(--y); color:#000; font-weight:800; border-radius:99px; padding:10px 18px; text-decoration:none; }
+#wa img { width:28px; height:28px; }
+
+@media (max-width:800px) {
+  .portada { margin-top:-28px; min-height:520px; align-items:flex-end; padding-bottom:28px;
+    background:linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.95) 75%), url(/img/portada.jpg) 62% center / cover; }
+  .foto { min-height:300px; }
+  #wa { bottom:82px; padding:10px; }
+  #wa span { display:none; }
+}
+
+/* menú: que quepa completo */
+header nav button, header nav a, nav > button { white-space:nowrap; }
+@media (max-width: 1400px) { header nav button, nav > button { padding-left:9px; padding-right:9px; font-size:13px; } }
+/* pantallas medianas: el menú baja a dos líneas en vez de cortarse */
+@media (min-width: 801px) and (max-width: 1200px) { header.bar { height:auto; flex-wrap:nowrap; } header.bar nav { flex-wrap:wrap; overflow:visible; row-gap:2px; } }
+select { min-width:74px; }
